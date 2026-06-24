@@ -35,3 +35,4 @@ database/schema.ts
 
 # AdonisJS generated types
 .adonisjs
+.flyenv
