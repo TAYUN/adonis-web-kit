@@ -9,6 +9,8 @@
 import type { DashboardStats } from '#modules/web/services/get_dashboard_stats_service'
 import type { WebRole } from '#modules/web/services/list_roles_with_permissions_service'
 import type { WebPermission } from '#modules/web/services/list_all_permissions_service'
+import type { AuditLogsResult, WebAuditLog } from '#modules/web/services/list_audit_logs_service'
+import type { WebSession } from '#modules/web/services/list_recent_sessions_service'
 
 type SettingsProfile = {
   id: number
@@ -51,6 +53,12 @@ declare module '@adonisjs/inertia/types' {
     'users/edit': {
       user: Record<string, any> | null
     }
+
+    // Audit Logs
+    'audit_logs/index': { logs: WebAuditLog[]; total: number; page: number; perPage: number }
+
+    // Sessions
+    'sessions/index': { sessions: WebSession[] }
 
     // Error pages
     'errors/not_found': {

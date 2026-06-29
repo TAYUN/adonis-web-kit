@@ -18,6 +18,8 @@ const InertiaTenantController = () => import('#modules/web/controllers/tenant_co
 const InertiaRolesController = () => import('#modules/web/controllers/roles_controller')
 const InertiaPermissionsController = () => import('#modules/web/controllers/permissions_controller')
 const InertiaSettingsController = () => import('#modules/web/controllers/settings_controller')
+const InertiaAuditLogsController = () => import('#modules/web/controllers/audit_logs_controller')
+const InertiaSessionsController = () => import('#modules/web/controllers/sessions_controller')
 
 // Public routes - with guest middleware to redirect authenticated users
 router
@@ -108,6 +110,19 @@ router
           permissions: 'permissions.list',
         })
       )
+
+    // Audit Logs - requires audit.list permission
+    router
+      .get('/audit-logs', [InertiaAuditLogsController, 'index'])
+      .as('audit-logs.index')
+      .use(
+        middleware.permission({
+          permissions: 'audit.list',
+        })
+      )
+
+    // Sessions - only needs auth (recent login activity from audit logs)
+    router.get('/sessions', [InertiaSessionsController, 'index']).as('sessions.index')
 
     // Settings - only needs auth (own profile + workspaces)
     router.get('/settings', [InertiaSettingsController, 'index']).as('settings.index')
